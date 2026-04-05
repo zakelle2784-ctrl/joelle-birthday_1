@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 Happy Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="assets/music/background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts"></div>
+
+    <!-- Section 1: Intro/Welcome -->
+    <section class="slide intro-slide">
+        <div class="slide-content">
+            <h1 class="typewriter" id="typewriterText">Happy Birthday 💜</h1>
+            <p class="subtitle">I made something special just for you...</p>
+            <button class="btn btn-primary" onclick="nextSlide()">Begin</button>
+        </div>
+    </section>
+
+    <!-- Section 2: Message Sequence -->
+    <section class="slide message-slide">
+        <div class="slide-content">
+            <div class="message-container">
+                <p id="messageLine1" class="message" style="display: none;">Do you remember December 25, 2025?</p>
+                <p id="messageLine2" class="message" style="display: none;">The day we met...</p>
+                <p id="messageLine3" class="message" style="display: none;">From that moment, you changed everything.</p>
+                <p id="messageLine4" class="message" style="display: none;">💜</p>
+            </div>
+            <button class="btn btn-secondary" id="messageBtn" onclick="showNextMessage()">Continue</button>
+        </div>
+    </section>
+
+    <!-- Section 3: Photo Gallery -->
+    <section class="slide gallery-slide">
+        <div class="slide-content">
+            <h2>Our Moments</h2>
+            <div class="gallery-container">
+                <div class="gallery-wrapper">
+                    <div class="gallery-item active" data-index="0">
+                        <img src="assets/images/photo1.jpg" alt="Our memory">
+                    </div>
+                    <div class="gallery-item" data-index="1">
+                        <img src="assets/images/photo2.jpg" alt="Our memory">
+                    </div>
+                    <div class="gallery-item" data-index="2">
+                        <img src="assets/images/photo3.jpg" alt="Our memory">
+                    </div>
+                    <div class="gallery-item" data-index="3">
+                        <img src="assets/images/photo4.jpg" alt="Our memory">
+                    </div>
+                </div>
+                <div class="gallery-nav">
+                    <button class="nav-btn" onclick="prevPhoto()">‹</button>
+                    <span id="photoCount">1 / 4</span>
+                    <button class="nav-btn" onclick="nextPhoto()">›</button>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="nextSlide()">Next</button>
+        </div>
+    </section>
+
+    <!-- Section 4: Interactive Buttons -->
+    <section class="slide interactive-slide">
+        <div class="slide-content">
+            <h2>A Few Questions...</h2>
+            <div class="interactive-buttons">
+                <button class="interactive-btn" onclick="revealAnswer(0)">
+                    What do I love most about you?
+                    <span class="answer" style="display: none;">Everything 💜</span>
+                </button>
+                <button class="interactive-btn" onclick="revealAnswer(1)">
+                    What's my favorite memory with you?
+                    <span class="answer" style="display: none;">Every single moment</span>
+                </button>
+                <button class="interactive-btn" onclick="revealAnswer(2)">
+                    What do you mean to me?
+                    <span class="answer" style="display: none;">Everything in the world</span>
+                </button>
+            </div>
+            <button class="btn btn-primary" onclick="nextSlide()">Next</button>
+        </div>
+    </section>
+
+    <!-- Section 5: Playful Game -->
+    <section class="slide game-slide">
+        <div class="slide-content">
+            <h2>A Little Game</h2>
+            <p class="game-question">Do you love me? 👀</p>
+            <div class="button-game">
+                <button class="btn btn-yes" onclick="yesClick()">YES! 💜</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+            </div>
+            <p id="gameMessage" style="display: none; margin-top: 20px; font-size: 18px; color: #d946a6;">
+                I knew it! 😘
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 6: Final Letter -->
+    <section class="slide final-slide">
+        <div class="slide-content">
+            <h2>One Last Thing...</h2>
+            <div class="letter">
+                <p>
+                    Happy Birthday to the person who makes my heart skip a beat every single day.
+                </p>
+                <p>
+                    You've brought so much joy, laughter, and love into my life. Every moment with you feels like a gift.
+                </p>
+                <p>
+                    I can't wait to create a thousand more memories with you. Thank you for being you.
+                </p>
+                <p style="margin-top: 30px; font-size: 28px;">
+                    I love you 💜
+                </p>
+                <p style="margin-top: 30px; font-style: italic; opacity: 0.8;">
+                    Always yours,<br>
+                    [Your Name]
+                </p>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary" onclick="restart()">Start Over</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
